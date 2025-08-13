@@ -1,16 +1,16 @@
 export class BankAccount {
     private balance :number =0;
+    //constructor(public id: string,  balance: number){};
+
     getBalance(): number{
         return this.balance;
     }
 
     deposit(amount: number){
-        if(amount == 0) {
-            throw new Error("Can not deposit value of zero");
+        if(amount <= 0) {
+            throw new Error("Can not deposit value of zero or negative");
         }
-        if(amount < 0) {
-            throw new Error("Can not deposit negative value");
-        }
+      
         this.balance += amount;
     }
 
